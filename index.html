@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>مكتب الخدمات — نسخة عرض للبيع</title>
+<meta property="og:title" content="مكتب الخدمات — نسخة عرض | أحمد جمال">
+<meta property="og:description" content="جرّب برنامج إدارة مكاتب الخدمات العمالية: متابعة الشركات والعمال، تنبيهات انتهاء الإقامات، مراحل نقل الخدمات، والمدفوعات — أحمد جمال، للتواصل 0548550126.">
+<meta property="og:type" content="website">
+<meta name="description" content="نسخة عرض تفاعلية لبرنامج مكتب الخدمات لإدارة مكاتب الخدمات العمالية — أحمد جمال، 0548550126.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f7f8f6;
+        --surface:#ffffff;
+        --surface-2:#eef3f0;
+        --ink:#14201b;
+        --ink-soft:#44534c;
+        --ink-faint:#71807a;
+        --line:#dde5e0;
+        --brand:#0b5a44;
+        --brand-deep:#083f30;
+        --brand-tint:#e3efe9;
+        --gold:#b9832f;
+        --gold-tint:#f7ecd9;
+        --danger:#b3352b;
+        --danger-tint:#fae7e4;
+        --warn:#9a6a12;
+        --warn-tint:#f8eed3;
+        --ok:#1d7a4c;
+        --ok-tint:#e2f2e7;
+        --shadow:0 18px 44px -18px rgba(8,63,48,.28);
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1411;
+          --surface:#16201b;
+          --surface-2:#1c2a23;
+          --ink:#eef4f0;
+          --ink-soft:#b9c8c0;
+          --ink-faint:#84968c;
+          --line:#2a3a32;
+          --brand:#2fae87;
+          --brand-deep:#0b5a44;
+          --brand-tint:#17352a;
+          --gold:#d9a94f;
+          --gold-tint:#3a2f16;
+          --danger:#e08a80;
+          --danger-tint:#3d201c;
+          --warn:#e3bc6a;
+          --warn-tint:#3a3115;
+          --ok:#6fce97;
+          --ok-tint:#173325;
+          --shadow:0 18px 44px -18px rgba(0,0,0,.6);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+        line-height:1.75; font-size:16px;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+      h1,h2,h3{ line-height:1.35; margin:0; }
+      p{ margin:0; }
+      .num{ font-family:"IBM Plex Mono", monospace; font-variant-numeric:tabular-nums; }
+
+      /* ---------- Hero ---------- */
+      .hero{
+        background:var(--brand-deep); color:#f2f7f4;
+        padding:56px 0 64px; position:relative; overflow:hidden;
+      }
+      .hero::after{
+        content:""; position:absolute; inset-inline-end:-140px; top:-140px;
+        width:420px; height:420px; border-radius:50%;
+        border:64px solid rgba(255,255,255,.05); pointer-events:none;
+      }
+      .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; position:relative; z-index:1; }
+      .hero .tag{
+        display:inline-block; background:rgba(255,255,255,.1); color:#cfe6da;
+        border:1px solid rgba(255,255,255,.22); border-radius:999px;
+        padding:4px 14px; font-size:.85rem; font-weight:600; margin-bottom:18px;
+      }
+      .hero h1{ font-size:2.35rem; font-weight:700; margin-bottom:14px; }
+      .hero h1 .accent{ color:#e9c46a; }
+      .hero .lead{ font-size:1.13rem; color:#d5e5dc; max-width:34rem; margin-bottom:26px; }
+      .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+      .hero-contact{ color:#d5e5dc; font-size:1rem; margin-bottom:26px; }
+      .hero-contact b{ color:#fff; }
+      .hero-contact a{ color:#e9c46a; font-weight:700; text-decoration:none; }
+      .hero-contact a:hover{ text-decoration:underline; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        border-radius:10px; padding:10px 22px; font:inherit; font-weight:600;
+        cursor:pointer; border:1px solid transparent; text-decoration:none;
+        min-height:48px; transition:transform .15s ease, background .15s ease;
+      }
+      .btn:active{ transform:scale(.98); }
+      .btn-gold{ background:#e9c46a; color:#23301f; }
+      .btn-gold:hover{ background:#f0d07e; }
+      .btn-ghost{ background:transparent; color:#eef6f1; border-color:rgba(255,255,255,.4); }
+      .btn-ghost:hover{ background:rgba(255,255,255,.08); }
+      .hero-points{ display:grid; gap:10px; }
+      .hero-points li{ list-style:none; display:flex; gap:10px; align-items:flex-start; color:#e3efe9; font-size:.98rem; }
+      .hero-points ul{ margin:0; padding:0; display:grid; gap:10px; }
+      .check{
+        flex:0 0 auto; width:22px; height:22px; border-radius:50%; margin-top:4px;
+        background:#e9c46a; color:#23301f; display:grid; place-items:center;
+        font-size:.8rem; font-weight:700;
+      }
+
+      /* Phone mockup */
+      .phone{
+        background:#0a0f0d; border-radius:36px; padding:12px; max-width:320px;
+        margin-inline:auto; box-shadow:var(--shadow); width:100%;
+      }
+      .phone-screen{ background:var(--surface); color:var(--ink); border-radius:26px; overflow:hidden; }
+      .phone-head{ background:var(--brand); color:#fff; padding:16px 16px 20px; }
+      .phone-head .ph-title{ font-weight:700; font-size:1.02rem; }
+      .phone-head .ph-sub{ font-size:.78rem; opacity:.85; }
+      .phone-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:14px; }
+      .pstat{ background:var(--surface-2); border-radius:12px; padding:10px 12px; }
+      .pstat b{ display:block; font-size:1.3rem; line-height:1.2; }
+      .pstat span{ font-size:.78rem; color:var(--ink-faint); }
+      .phone-alert{ margin:0 14px 14px; background:var(--danger-tint); border-radius:12px; padding:10px 12px; font-size:.82rem; }
+      .phone-alert b{ color:var(--danger); display:block; font-size:.86rem; }
+      .phone-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-top:1px solid var(--line); font-size:.86rem; }
+      .phone-row small{ color:var(--ink-faint); display:block; font-size:.74rem; }
+
+      /* ---------- Sections ---------- */
+      section{ padding:56px 0; }
+      .sec-head{ max-width:44rem; margin-bottom:30px; }
+      .sec-head h2{ font-size:1.7rem; font-weight:700; margin-bottom:8px; }
+      .sec-head p{ color:var(--ink-soft); }
+
+      /* Demo */
+      .demo-shell{
+        background:var(--surface); border:1px solid var(--line); border-radius:20px;
+        box-shadow:var(--shadow); overflow:hidden;
+      }
+      .demo-bar{
+        display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+        padding:14px 18px; background:var(--surface-2); border-bottom:1px solid var(--line);
+      }
+      .demo-bar .demo-label{ font-weight:700; display:flex; align-items:center; gap:8px; }
+      .demo-badge{ background:var(--gold-tint); color:var(--gold); font-size:.76rem; font-weight:700; border-radius:999px; padding:2px 10px; }
+      .tabs{ display:flex; flex-wrap:wrap; gap:6px; }
+      .tab{
+        border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+        border-radius:999px; padding:6px 16px; font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; min-height:40px;
+      }
+      .tab[aria-selected="true"]{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .demo-body{ padding:20px 18px 24px; }
+      .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+      .stat{
+        border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--surface);
+      }
+      .stat b{ display:block; font-size:1.65rem; line-height:1.25; }
+      .stat span{ color:var(--ink-faint); font-size:.86rem; }
+      .stat.alert b{ color:var(--danger); }
+      .panel{ display:none; }
+      .panel.active{ display:block; }
+      .search-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+      .search-row input[type="search"], .search-row select{
+        font:inherit; padding:8px 14px; border:1px solid var(--line); border-radius:10px;
+        background:var(--surface); color:var(--ink); min-height:44px;
+      }
+      .search-row input[type="search"]{ flex:1 1 220px; }
+      table{ width:100%; border-collapse:collapse; font-size:.94rem; }
+      th, td{ text-align:right; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+      th{ color:var(--ink-faint); font-weight:600; font-size:.84rem; background:var(--surface-2); }
+      tbody tr:last-child td{ border-bottom:none; }
+      .pill{ display:inline-block; border-radius:999px; padding:1px 11px; font-size:.8rem; font-weight:600; white-space:nowrap; }
+      .pill-danger{ background:var(--danger-tint); color:var(--danger); }
+      .pill-warn{ background:var(--warn-tint); color:var(--warn); }
+      .pill-ok{ background:var(--ok-tint); color:var(--ok); }
+      .pill-stage{ background:var(--brand-tint); color:var(--brand); }
+      .pill-muted{ background:var(--surface-2); color:var(--ink-soft); }
+      .empty-note{ padding:22px; text-align:center; color:var(--ink-faint); }
+      .alert-list{ display:grid; gap:10px; }
+      .alert-item{
+        display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+        border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px;
+      }
+      .alert-item .who b{ display:block; }
+      .alert-item .who span{ color:var(--ink-faint); font-size:.85rem; }
+
+      /* Features */
+      .feat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+      .feat{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+      }
+      .feat .ic{
+        width:44px; height:44px; border-radius:12px; background:var(--brand-tint); color:var(--brand);
+        display:grid; place-items:center; margin-bottom:12px;
+      }
+      .feat .ic svg{ width:24px; height:24px; }
+      .feat h3{ font-size:1.05rem; margin-bottom:6px; }
+      .feat p{ color:var(--ink-soft); font-size:.93rem; }
+
+      /* Steps */
+      .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:step; }
+      .step{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+      .step .n{
+        width:34px; height:34px; border-radius:50%; background:var(--brand); color:#fff;
+        display:grid; place-items:center; font-weight:700; margin-bottom:10px;
+      }
+      .step h3{ font-size:1rem; margin-bottom:4px; }
+      .step p{ color:var(--ink-soft); font-size:.9rem; }
+
+      /* Letter */
+      .letter-section{ background:var(--surface-2); border-block:1px solid var(--line); }
+      .letter-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:22px; align-items:start; }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+      .card h3{ font-size:1.08rem; margin-bottom:12px; }
+      .field{ margin-bottom:12px; }
+      .field label{ display:block; font-size:.88rem; font-weight:600; margin-bottom:5px; }
+      .field input{
+        width:100%; font:inherit; padding:8px 12px; border:1px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); min-height:44px;
+      }
+      .letter-tabs{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+      .letter-text{
+        white-space:pre-wrap; background:var(--surface-2); border:1px solid var(--line);
+        border-radius:12px; padding:16px; font-size:.95rem; line-height:1.9; min-height:280px;
+      }
+      .copy-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .btn-brand{ background:var(--brand); color:#fff; }
+      .btn-brand:hover{ background:var(--brand-deep); }
+      @media (prefers-color-scheme: dark){ .btn-brand:hover{ background:#0f6e52; } }
+      .btn-line{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+      .btn-line:hover{ background:var(--surface-2); }
+      .hint{ color:var(--ink-faint); font-size:.85rem; margin-top:10px; }
+
+      footer{ padding:34px 0 44px; color:var(--ink-faint); font-size:.9rem; text-align:center; }
+      .toast{
+        position:fixed; bottom:22px; inset-inline-start:50%; transform:translateX(50%) translateY(20px);
+        background:var(--brand-deep); color:#fff; padding:10px 22px; border-radius:999px;
+        font-weight:600; opacity:0; pointer-events:none; transition:.25s ease; z-index:50;
+        box-shadow:var(--shadow);
+      }
+      [dir="rtl"] .toast{ transform:translateX(50%) translateY(20px); }
+      .toast.show{ opacity:1; transform:translateX(50%) translateY(0); }
+
+      @media (max-width:900px){
+        .hero-grid{ grid-template-columns:1fr; }
+        .feat-grid{ grid-template-columns:1fr 1fr; }
+        .steps{ grid-template-columns:1fr 1fr; }
+        .stat-grid{ grid-template-columns:1fr 1fr; }
+        .letter-grid{ grid-template-columns:1fr; }
+        .hero h1{ font-size:1.9rem; }
+        table thead{ display:none; }
+        table, tbody, tr, td{ display:block; width:100%; }
+        tbody tr{ border:1px solid var(--line); border-radius:12px; margin-bottom:10px; padding:6px 4px; }
+        td{ border-bottom:none; padding:5px 12px; display:flex; justify-content:space-between; gap:14px; }
+        td::before{ content:attr(data-l); color:var(--ink-faint); font-size:.82rem; font-weight:600; }
+      }
+      @media (max-width:560px){
+        .feat-grid, .steps{ grid-template-columns:1fr; }
+        section{ padding:42px 0; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= Hero ================= -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">نسخة عرض — للمكاتب المهتمة</span>
+          <h1>كل شغل مكتبك في مكان واحد:<br /><span class="accent">الشركات، العمال، الإقامات، والمدفوعات</span></h1>
+          <p class="lead">«مكتب الخدمات» نظام عملي صُمم من قلب شغل مكاتب الخدمات العمالية في السعودية: متابعة إقامات قبل ما تنتهي، معاملات بمراحل واضحة، وحسابات ما تضيع — على جوالك ومن المتصفح.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#demo">جرّب العرض التفاعلي</a>
+            <a class="btn btn-ghost" href="#letter">رسالة التقديم الجاهزة</a>
+          </div>
+          <p class="hero-contact">للتواصل والاستفسار: <b>أحمد جمال</b> · جوال <a class="num" href="tel:+966548550126">0548550126</a> · <a href="https://wa.me/966548550126" target="_blank" rel="noopener">راسلني واتساب</a></p>
+          <ul class="hero-points">
+            <li><span class="check">✓</span> تنبيه تلقائي بالإقامات اللي قربت تنتهي — قبل فوات الأوان</li>
+            <li><span class="check">✓</span> بياناتك محفوظة على جهازك، بدون اشتراكات سحابية معقّدة</li>
+            <li><span class="check">✓</span> حساب مدير بصلاحيات كاملة وحساب موظف للعرض والإضافة</li>
+          </ul>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-head">
+              <div class="ph-title">مكتب الخدمات</div>
+              <div class="ph-sub">لوحة المتابعة — اليوم</div>
+            </div>
+            <div class="phone-stats">
+              <div class="pstat"><b class="num">٨</b><span>عمال مسجلون</span></div>
+              <div class="pstat"><b class="num">٤</b><span>شركات عميلة</span></div>
+              <div class="pstat"><b class="num">٣</b><span>معاملات قيد الإجراء</span></div>
+              <div class="pstat"><b class="num" style="color:var(--danger)">٤</b><span>إقامات تحتاج تجديد</span></div>
+            </div>
+            <div class="phone-alert">
+              <b>تنبيه إقامة</b>
+              عامل تنتهي إقامته خلال ٨ أيام — راجع قائمة التنبيهات
+            </div>
+            <div class="phone-row"><div>محمد عبدالرحمن<small>شركة الأفق للمقاولات</small></div><span class="pill pill-stage">قيد الإجراء</span></div>
+            <div class="phone-row"><div>أحمد محمود حسن<small>شركة الأفق للمقاولات</small></div><span class="pill pill-stage">جديد</span></div>
+            <div class="phone-row"><div>راج كومار سينغ<small>شركة روافد اللوجستية</small></div><span class="pill pill-ok">مكتمل</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Demo ================= -->
+    <section id="demo">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>العرض التفاعلي</h2>
+          <p>دي واجهة النظام الحقيقية ببيانات تجريبية للعرض فقط. بدّل بين التبويبات وجرّب البحث — زي ما هيشتغل عندك بالضبط، بس ببيانات مكتبك.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-bar">
+            <div class="demo-label">مكتب الخدمات <span class="demo-badge">بيانات تجريبية</span></div>
+            <div class="tabs" role="tablist" aria-label="أقسام العرض">
+              <button class="tab" role="tab" aria-selected="true" data-tab="dash">لوحة المتابعة</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="workers">العمال</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="companies">الشركات</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="alerts">التنبيهات</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="payments">المدفوعات</button>
+            </div>
+          </div>
+
+          <div class="demo-body">
+            <!-- Dashboard -->
+            <div class="panel active" id="panel-dash">
+              <div class="stat-grid">
+                <div class="stat"><b class="num" id="stWorkers">٠</b><span>إجمالي العمال</span></div>
+                <div class="stat"><b class="num" id="stCompanies">٠</b><span>شركات عميلة</span></div>
+                <div class="stat"><b class="num" id="stActive">٠</b><span>معاملات قيد الإجراء</span></div>
+                <div class="stat alert"><b class="num" id="stAlerts">٠</b><span>إقامات تنتهي خلال ٣٠ يوماً</span></div>
+              </div>
+              <h3 style="margin-bottom:10px; font-size:1.02rem;">أحدث المعاملات</h3>
+              <div id="dashTx"></div>
+            </div>
+
+            <!-- Workers -->
+            <div class="panel" id="panel-workers">
+              <div class="search-row">
+                <input type="search" id="workerSearch" placeholder="ابحث باسم العامل أو رقم الإقامة أو الشركة…" aria-label="بحث في العمال" />
+                <select id="workerStage" aria-label="تصفية حسب المرحلة">
+                  <option value="">كل المراحل</option>
+                  <option>جديد</option>
+                  <option>قيد الإجراء</option>
+                  <option>مكتمل</option>
+                  <option>متوقف</option>
+                </select>
+              </div>
+              <div id="workersTable"></div>
+            </div>
+
+            <!-- Companies -->
+            <div class="panel" id="panel-companies">
+              <div id="companiesTable"></div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="panel" id="panel-alerts">
+              <p style="color:var(--ink-soft); margin-bottom:14px;">النظام يرتّب الإقامات حسب الأقرب للانتهاء وينبّهك قبلها بوقت كافٍ — دي أهم ميزة عند أي مكتب خدمات.</p>
+              <div class="alert-list" id="alertsList"></div>
+            </div>
+
+            <!-- Payments -->
+            <div class="panel" id="panel-payments">
+              <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+                <div class="stat"><b class="num" id="payDue">٠</b><span>إجمالي المستحقات (ر.س)</span></div>
+                <div class="stat"><b class="num" id="payPaid">٠</b><span>المحصّل (ر.س)</span></div>
+                <div class="stat alert"><b class="num" id="payLeft">٠</b><span>المتبقي (ر.س)</span></div>
+              </div>
+              <div id="paymentsTable"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Features ================= -->
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>إيه اللي هيتغير في شغل مكتبك؟</h2>
+          <p>بدل الدفاتر وملفات الإكسل المتناثرة والاعتماد على الذاكرة — كل حاجة قدامك بضغطة واحدة.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+            <h3>تنبيهات انتهاء الإقامات</h3>
+            <p>قائمة دائمة بالإقامات الأقرب للانتهاء وعدد الأيام المتبقية لكل عامل، عشان التجديد يبدأ في وقته وما يفوتك موعد.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>الشركات والعمال في مكان واحد</h3>
+            <p>ملف لكل شركة وكل عامل مرتبط بيها: رقم الإقامة، الجوال، تاريخ الانتهاء، ومرحلة المعاملة — بحث فوري بالاسم أو الرقم.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+            <h3>المستحقات والمدفوعات</h3>
+            <p>سجّل المستحق على كل معاملة والدفعات اللي وصلت، وشوف المتبقي على كل شركة في أي لحظة — بدون حسابات جانبية.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <h3>مراحل واضحة لكل معاملة</h3>
+            <p>كل معاملة لها مرحلة: جديد، قيد الإجراء، مكتمل، أو متوقف. تعرف فوراً إيه اللي ماشي وإيه اللي واقف ومستني إيه.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>صلاحيات مدير وموظف</h3>
+            <p>حساب مدير بصلاحيات كاملة، وحساب موظف يقدر يعرض ويضيف فقط — بيانات مكتبك تحت سيطرتك، وكل واحد يشوف اللي يخصه.</p>
+          </div>
+          <div class="feat">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <h3>على الجوال ومن المتصفح</h3>
+            <p>تطبيق أندرويد يُثبّت على جوالك، ونسخة ويب تفتح من أي متصفح. بيانات نسخة الجوال محفوظة على جهازك نفسه — بدون سيرفرات ولا تعقيد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Steps ================= -->
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>البداية في أربع خطوات</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="n">١</div><h3>شوف العرض</h3><p>جرّب العرض التفاعلي اللي فوق، أو اطلب عرضاً مباشراً على بيانات شبيهة بشغل مكتبك.</p></div>
+          <div class="step"><div class="n">٢</div><h3>التثبيت والإعداد</h3><p>بنثبّت لك التطبيق على جوالك ونجهّز حسابات المدير والموظف بكلمات مرور خاصة بمكتبك.</p></div>
+          <div class="step"><div class="n">٣</div><h3>إدخال بياناتك</h3><p>ندخّل شركاتك وعمالك الحاليين — ولو بياناتك في ملف إكسل، فيه أداة تحويل تنقلها دفعة واحدة.</p></div>
+          <div class="step"><div class="n">٤</div><h3>المتابعة اليومية</h3><p>من أول يوم: تنبيهات الإقامات، مراحل المعاملات، والمتبقي على كل شركة — قدامك على طول.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Letter ================= -->
+    <section id="letter" class="letter-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>رسالة التقديم للمكاتب</h2>
+          <p>خصّص الاسم ورقم التواصل، وانسخ الرسالة وابعتها واتساب أو خطاب رسمي لأي مكتب خدمات تعرفه.</p>
+        </div>
+        <div class="letter-grid">
+          <div class="card">
+            <h3>بياناتك</h3>
+            <div class="field">
+              <label for="fName">اسمك / اسم المكتب</label>
+              <input id="fName" type="text" value="أحمد جمال" placeholder="مثال: مكتب الأمانة للخدمات" />
+            </div>
+            <div class="field">
+              <label for="fPhone">رقم الجوال للتواصل</label>
+              <input id="fPhone" type="tel" value="0548550126" placeholder="05xxxxxxxx" />
+            </div>
+            <div class="field">
+              <label for="fCity">المدينة (اختياري)</label>
+              <input id="fCity" type="text" placeholder="مثال: الرياض" />
+            </div>
+            <p class="hint">الرسالة اللي على الشمال بتتحدث تلقائياً وانت بتكتب.</p>
+          </div>
+
+          <div class="card">
+            <div class="letter-tabs" role="tablist" aria-label="نوع الرسالة">
+              <button class="tab" role="tab" aria-selected="true" data-letter="wa">رسالة واتساب</button>
+              <button class="tab" role="tab" aria-selected="false" data-letter="formal">خطاب رسمي</button>
+            </div>
+            <div class="letter-text" id="letterText"></div>
+            <div class="copy-row">
+              <button class="btn btn-brand" id="copyBtn" type="button">نسخ الرسالة</button>
+              <a class="btn btn-line" id="waBtn" href="#" target="_blank" rel="noopener">فتح في واتساب</a>
+            </div>
+            <p class="hint">زر واتساب يفتح الرسالة جاهزة للإرسال لأي رقم تختاره من جهات اتصالك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p style="margin-bottom:8px; color:var(--ink); font-size:1rem;">للتواصل: <b>أحمد جمال</b> · جوال <a class="num" href="tel:+966548550126" style="color:var(--brand); font-weight:700; text-decoration:none;">0548550126</a> · <a href="https://wa.me/966548550126" target="_blank" rel="noopener" style="color:var(--brand); font-weight:700; text-decoration:none;">واتساب</a></p>
+        <p>«مكتب الخدمات» — نظام إدارة مكاتب الخدمات العمالية · نسخة عرض ببيانات تجريبية لأغراض التقديم والبيع</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status">تم نسخ الرسالة ✓</div>
+
+    <script>
+      // ---------- Demo data (fictional, for presentation only) ----------
+      function daysFromNow(n){
+        var d = new Date(); d.setDate(d.getDate() + n);
+        return d;
+      }
+      function fmtDate(d){
+        return d.toLocaleDateString('ar-SA-u-ca-gregory', { year:'numeric', month:'long', day:'numeric' });
+      }
+      function arNum(n){
+        return Number(n).toLocaleString('ar-EG');
+      }
+      function money(n){
+        return Number(n).toLocaleString('en-US');
+      }
+
+      var companies = [
+        { name:'شركة الأفق للمقاولات', cr:'1010XXXX01', contact:'أبو فهد', phone:'0555 000 101' },
+        { name:'مؤسسة النور للتجارة', cr:'1010XXXX02', contact:'أ. سالم الحربي', phone:'0555 000 102' },
+        { name:'شركة روافد للخدمات اللوجستية', cr:'1010XXXX03', contact:'أ. ماجد العنزي', phone:'0555 000 103' },
+        { name:'مؤسسة البوادي للمطاعم', cr:'1010XXXX04', contact:'أ. خالد الشمري', phone:'0555 000 104' }
+      ];
+
+      var workers = [
+        { name:'محمد عبدالرحمن', iqama:'2481 ••• 310', company:0, job:'عامل إنشاءات', expiry:12,  stage:'قيد الإجراء' },
+        { name:'أحمد محمود حسن', iqama:'2517 ••• 882', company:0, job:'فني كهرباء',   expiry:25,  stage:'جديد' },
+        { name:'سيد إبراهيم علي', iqama:'2390 ••• 145', company:1, job:'بائع',         expiry:8,   stage:'قيد الإجراء' },
+        { name:'راج كومار سينغ', iqama:'2445 ••• 907', company:2, job:'سائق نقل',     expiry:64,  stage:'مكتمل' },
+        { name:'محمد شفيق الإسلام', iqama:'2502 ••• 556', company:2, job:'عامل مستودع', expiry:41, stage:'قيد الإجراء' },
+        { name:'عبدالله نور الدين', iqama:'2368 ••• 220', company:3, job:'طبّاخ',      expiry:110, stage:'مكتمل' },
+        { name:'حسن علي مراد', iqama:'2477 ••• 664', company:1, job:'محاسب',        expiry:19,  stage:'متوقف' },
+        { name:'جون مارك ديلا كروز', iqama:'2520 ••• 031', company:3, job:'عامل نظافة', expiry:87, stage:'جديد' }
+      ];
+
+      var payments = [
+        { company:0, label:'تجديد إقامات — دفعة أولى', due:6000, paid:6000 },
+        { company:0, label:'رسوم نقل كفالة عاملين', due:4500, paid:2000 },
+        { company:1, label:'تجديد إقامة + رخصة عمل', due:3200, paid:3200 },
+        { company:2, label:'إصدار تأشيرات عمل', due:9000, paid:4500 },
+        { company:3, label:'تجديد إقامات المطعم', due:5400, paid:0 }
+      ];
+
+      function expiryPill(days){
+        if (days <= 15) return '<span class="pill pill-danger">باقي ' + arNum(days) + ' يوم</span>';
+        if (days <= 30) return '<span class="pill pill-warn">باقي ' + arNum(days) + ' يوم</span>';
+        return '<span class="pill pill-ok">باقي ' + arNum(days) + ' يوم</span>';
+      }
+      function stagePill(s){
+        if (s === 'مكتمل') return '<span class="pill pill-ok">مكتمل</span>';
+        if (s === 'متوقف') return '<span class="pill pill-muted">متوقف</span>';
+        return '<span class="pill pill-stage">' + s + '</span>';
+      }
+
+      // ---------- Render: dashboard ----------
+      var urgent = workers.filter(function(w){ return w.expiry <= 30; });
+      document.getElementById('stWorkers').textContent = arNum(workers.length);
+      document.getElementById('stCompanies').textContent = arNum(companies.length);
+      document.getElementById('stActive').textContent = arNum(workers.filter(function(w){ return w.stage === 'قيد الإجراء'; }).length);
+      document.getElementById('stAlerts').textContent = arNum(urgent.length);
+
+      document.getElementById('dashTx').innerHTML =
+        '<table><thead><tr><th>المعاملة</th><th>الشركة</th><th>المرحلة</th></tr></thead><tbody>' +
+        workers.slice(0,5).map(function(w){
+          return '<tr><td data-l="المعاملة">' + (w.stage === 'مكتمل' ? 'اكتملت معاملة' : 'متابعة ملف') + ' ' + w.name + '</td>' +
+                 '<td data-l="الشركة">' + companies[w.company].name + '</td>' +
+                 '<td data-l="المرحلة">' + stagePill(w.stage) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+      // ---------- Render: workers ----------
+      function renderWorkers(){
+        var q = document.getElementById('workerSearch').value.trim();
+        var st = document.getElementById('workerStage').value;
+        var rows = workers.filter(function(w){
+          var hay = w.name + ' ' + w.iqama + ' ' + companies[w.company].name;
+          return (!q || hay.indexOf(q) !== -1) && (!st || w.stage === st);
+        });
+        var box = document.getElementById('workersTable');
+        if (!rows.length){
+          box.innerHTML = '<div class="empty-note">لا توجد نتائج مطابقة — جرّب كلمة بحث مختلفة.</div>';
+          return;
+        }
+        box.innerHTML =
+          '<table><thead><tr><th>العامل</th><th>رقم الإقامة</th><th>الشركة</th><th>انتهاء الإقامة</th><th>المتبقي</th><th>المرحلة</th></tr></thead><tbody>' +
+          rows.map(function(w){
+            return '<tr><td data-l="العامل"><b>' + w.name + '</b><br /><small style="color:var(--ink-faint)">' + w.job + '</small></td>' +
+              '<td data-l="رقم الإقامة" class="num">' + w.iqama + '</td>' +
+              '<td data-l="الشركة">' + companies[w.company].name + '</td>' +
+              '<td data-l="انتهاء الإقامة">' + fmtDate(daysFromNow(w.expiry)) + '</td>' +
+              '<td data-l="المتبقي">' + expiryPill(w.expiry) + '</td>' +
+              '<td data-l="المرحلة">' + stagePill(w.stage) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      document.getElementById('workerSearch').addEventListener('input', renderWorkers);
+      document.getElementById('workerStage').addEventListener('change', renderWorkers);
+      renderWorkers();
+
+      // ---------- Render: companies ----------
+      document.getElementById('companiesTable').innerHTML =
+        '<table><thead><tr><th>الشركة</th><th>السجل التجاري</th><th>مسؤول التواصل</th><th>الجوال</th><th>عدد العمال</th><th>المتبقي عليها</th></tr></thead><tbody>' +
+        companies.map(function(c, i){
+          var count = workers.filter(function(w){ return w.company === i; }).length;
+          var left = payments.filter(function(p){ return p.company === i; })
+            .reduce(function(s,p){ return s + (p.due - p.paid); }, 0);
+          return '<tr><td data-l="الشركة"><b>' + c.name + '</b></td>' +
+            '<td data-l="السجل التجاري" class="num">' + c.cr + '</td>' +
+            '<td data-l="مسؤول التواصل">' + c.contact + '</td>' +
+            '<td data-l="الجوال" class="num">' + c.phone + '</td>' +
+            '<td data-l="عدد العمال">' + arNum(count) + '</td>' +
+            '<td data-l="المتبقي عليها">' + (left > 0 ? '<span class="pill pill-warn">' + money(left) + ' ر.س</span>' : '<span class="pill pill-ok">مسدّد بالكامل</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+      // ---------- Render: alerts ----------
+      var sorted = workers.slice().sort(function(a,b){ return a.expiry - b.expiry; });
+      document.getElementById('alertsList').innerHTML = sorted.map(function(w){
+        return '<div class="alert-item"><div class="who"><b>' + w.name + '</b><span>' +
+          companies[w.company].name + ' — تنتهي ' + fmtDate(daysFromNow(w.expiry)) + '</span></div>' +
+          expiryPill(w.expiry) + '</div>';
+      }).join('');
+
+      // ---------- Render: payments ----------
+      var totDue = payments.reduce(function(s,p){ return s + p.due; }, 0);
+      var totPaid = payments.reduce(function(s,p){ return s + p.paid; }, 0);
+      document.getElementById('payDue').textContent = money(totDue);
+      document.getElementById('payPaid').textContent = money(totPaid);
+      document.getElementById('payLeft').textContent = money(totDue - totPaid);
+      document.getElementById('paymentsTable').innerHTML =
+        '<table><thead><tr><th>البيان</th><th>الشركة</th><th>المستحق</th><th>المحصّل</th><th>المتبقي</th></tr></thead><tbody>' +
+        payments.map(function(p){
+          var left = p.due - p.paid;
+          return '<tr><td data-l="البيان">' + p.label + '</td>' +
+            '<td data-l="الشركة">' + companies[p.company].name + '</td>' +
+            '<td data-l="المستحق" class="num">' + money(p.due) + '</td>' +
+            '<td data-l="المحصّل" class="num">' + money(p.paid) + '</td>' +
+            '<td data-l="المتبقي">' + (left > 0 ? '<span class="pill pill-warn">' + money(left) + ' ر.س</span>' : '<span class="pill pill-ok">مسدّد</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+      // ---------- Tabs ----------
+      var tabs = document.querySelectorAll('[data-tab]');
+      tabs.forEach(function(t){
+        t.addEventListener('click', function(){
+          tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+          t.setAttribute('aria-selected','true');
+          document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+          document.getElementById('panel-' + t.getAttribute('data-tab')).classList.add('active');
+        });
+      });
+
+      // ---------- Letter ----------
+      var letterMode = 'wa';
+      var letterEl = document.getElementById('letterText');
+
+      function senderLine(){
+        var name = document.getElementById('fName').value.trim();
+        var phone = document.getElementById('fPhone').value.trim();
+        var city = document.getElementById('fCity').value.trim();
+        var parts = [];
+        if (name) parts.push(name);
+        if (city) parts.push(city);
+        if (phone) parts.push(phone);
+        return parts;
+      }
+
+      function buildLetter(){
+        var parts = senderLine();
+        var sign = parts.length ? parts.join(' — ') : '[اسمك / اسم مكتبك] — [رقم الجوال]';
+        var text;
+        if (letterMode === 'wa'){
+          text =
+'السلام عليكم ورحمة الله وبركاته 👋\n\n' +
+'أعرّفكم بنظام «مكتب الخدمات» — برنامج صمّمناه خصيصاً لمكاتب الخدمات العمالية عشان يريّحكم من متابعة الإقامات والمعاملات يدوياً.\n\n' +
+'إيه اللي يعمله لكم؟\n' +
+'• تنبيهات تلقائية بالإقامات اللي قربت تنتهي، مرتبة بالأقرب\n' +
+'• ملف كامل لكل شركة وكل عامل: الإقامة، الجوال، ومرحلة المعاملة\n' +
+'• متابعة المستحقات والدفعات والمتبقي على كل شركة\n' +
+'• مراحل واضحة لكل معاملة: جديد، قيد الإجراء، مكتمل، متوقف\n' +
+'• يشتغل على الجوال (أندرويد) ومن المتصفح، وبياناتكم محفوظة عندكم\n\n' +
+'النظام شغال فعلياً ومجرّب في مكتب خدمات حقيقي، ويسعدنا نركّبه لكم وندخّل بياناتكم الحالية — ولو عندكم ملف إكسل نقدر ننقل منه دفعة واحدة.\n\n' +
+'للاستفسار أو طلب عرض مباشر، تواصلوا معي في أي وقت.\n\n' +
+sign;
+        } else {
+          text =
+'بسم الله الرحمن الرحيم\n\n' +
+'السادة / إدارة مكتب الخدمات المحترمون\n' +
+'السلام عليكم ورحمة الله وبركاته،،\n\n' +
+'الموضوع: تقديم نظام «مكتب الخدمات» لإدارة أعمال مكاتب الخدمات العمالية\n\n' +
+'يسرّنا أن نقدّم لكم نظام «مكتب الخدمات»، وهو برنامج عملي صُمّم خصيصاً لطبيعة عمل مكاتب الخدمات العمالية في المملكة، ليجمع في مكان واحد كل ما يحتاجه المكتب يومياً:\n\n' +
+'أولاً: إدارة الشركات والعمال، بملف مستقل لكل شركة ولكل عامل مرتبط بها، يشمل رقم الإقامة وبيانات التواصل وتاريخ انتهاء الإقامة.\n' +
+'ثانياً: تنبيهات استباقية بانتهاء الإقامات، مرتبة حسب الأقرب للانتهاء مع عدد الأيام المتبقية، بما يضمن بدء إجراءات التجديد في وقتها.\n' +
+'ثالثاً: متابعة مالية دقيقة للمستحقات والدفعات والمبالغ المتبقية على كل شركة.\n' +
+'رابعاً: مراحل واضحة لكل معاملة (جديد — قيد الإجراء — مكتمل — متوقف) مع بحث فوري بالاسم أو الرقم.\n' +
+'خامساً: صلاحيات منفصلة للمدير والموظف، ويعمل النظام على أجهزة أندرويد ومن متصفح الإنترنت، مع حفظ البيانات لدى المكتب نفسه.\n\n' +
+'النظام مجرّب ومستخدم فعلياً، ونلتزم بتركيبه لديكم وإدخال بياناتكم الحالية وتدريب العاملين عليه.\n\n' +
+'لطلب عرض توضيحي أو الاستفسار، يسعدنا تواصلكم في أي وقت.\n\n' +
+'وتفضلوا بقبول فائق الاحترام والتقدير،،\n' +
+sign;
+        }
+        letterEl.textContent = text;
+        document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+        return text;
+      }
+
+      ['fName','fPhone','fCity'].forEach(function(id){
+        document.getElementById(id).addEventListener('input', buildLetter);
+      });
+      document.querySelectorAll('[data-letter]').forEach(function(b){
+        b.addEventListener('click', function(){
+          document.querySelectorAll('[data-letter]').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+          b.setAttribute('aria-selected','true');
+          letterMode = b.getAttribute('data-letter');
+          buildLetter();
+        });
+      });
+      buildLetter();
+
+      // ---------- Copy ----------
+      var toast = document.getElementById('toast');
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+      }
+      document.getElementById('copyBtn').addEventListener('click', function(){
+        var text = buildLetter();
+        function done(){ showToast('تم نسخ الرسالة ✓ الصقها في واتساب أو أي تطبيق'); }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+      function fallbackCopy(text){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    </script>
+  </body>
+</html>
